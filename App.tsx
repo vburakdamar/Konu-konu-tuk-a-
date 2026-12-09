@@ -21,7 +21,26 @@ export default function App(){
  {step===0&&<Text style={[s.body,{color:ink}]}>İngilizce konuşmak için kusursuz olman gerekmiyor. Bildiklerinle başlayalım.</Text>}
  {step===1&&['Hata yapmaktan çekiniyorum','Kelimeyi biliyorum ama hatırlayamıyorum','Cümle kurarken zorlanıyorum','Pratik fırsatım yok'].map(x=>choice(x,barrier===x,()=>setBarrier(x)))}
  {step===2&&['Günlük konuşma','İş hayatı','Seyahat','Sosyal hayat'].map(x=>choice(x,goal===x,()=>setGoal(x)))}
- {step===3&&<>{(Object.keys(themes) as ThemeId[]).map(x=>choice(names[x],theme===x,()=>setTheme(x)))}{(['light','dark','system'] as Appearance[]).map((x,i)=>choice(['Açık','Koyu','Sistem'][i],appearance===x,()=>setAppearance(x)))}</>}
+ {step===3&&<>
+ <Text style={{color:ink,fontSize:16,lineHeight:23}}>Sana iyi gelen atmosferi seç. İstediğin zaman değiştirebilirsin.</Text>
+ <View style={{borderRadius:24,padding:20,backgroundColor:dark?'#FFFFFF12':'#FFFFFF',borderWidth:1,borderColor:t.accent}}>
+ <Text style={{color:ink,fontSize:12,fontWeight:'700',letterSpacing:2}}>CANLI ÖN İZLEME</Text>
+ <Text style={{color:ink,fontSize:23,fontWeight:'800',marginVertical:12}}>Bugün senin günün.</Text>
+ <View style={{backgroundColor:t.primary,borderRadius:18,padding:18}}>
+ <Text style={{color:'#FFFFFF',fontSize:13}}>Günün cümlesi</Text>
+ <Text style={{color:'#FFFFFF',fontSize:24,fontWeight:'700',marginVertical:8}}>One step at a time.</Text>
+ <Text style={{color:'#FFFFFF'}}>Her seferinde bir adım.</Text>
+ <View style={{height:6,backgroundColor:'#FFFFFF40',borderRadius:4,marginTop:18}}><View style={{width:'65%',height:6,backgroundColor:t.accent,borderRadius:4}}/></View>
+ </View></View>
+ <View style={{flexDirection:'row',flexWrap:'wrap',gap:10}}>
+ {(Object.keys(themes) as ThemeId[]).map(x=><Pressable key={x} accessibilityRole="button" accessibilityState={{selected:theme===x}} onPress={()=>setTheme(x)} style={{width:'48%',flexGrow:1,borderWidth:2,borderColor:theme===x?themes[x].primary:'#88888855',borderRadius:18,padding:12,backgroundColor:dark?'#FFFFFF10':'#FFFFFF'}}>
+ <View style={{flexDirection:'row',gap:4,marginBottom:10}}>{[themes[x].primary,themes[x].accent,themes[x].light].map((c,i)=><View key={i} style={{flex:1,height:30,borderRadius:8,backgroundColor:c}}/>)}</View>
+ <Text style={{color:ink,fontWeight:'700'}}>{names[x]} {theme===x?'✓':''}</Text>
+ <Text style={{color:ink,fontSize:12,marginTop:4}}>{{calm:'Sakin ve doğal',bright:'Sıcak ve enerjik',focus:'Sade ve ferah',creative:'Özgür ve yaratıcı'}[x]}</Text>
+ </Pressable>)}</View>
+ <Text style={{color:ink,fontWeight:'700',marginTop:8}}>Görünüm</Text>
+ <View style={{flexDirection:'row',gap:6}}>{(['light','dark','system'] as Appearance[]).map((x,i)=><Pressable key={x} accessibilityRole="button" accessibilityState={{selected:appearance===x}} onPress={()=>setAppearance(x)} style={{flex:1,paddingVertical:12,alignItems:'center',borderRadius:12,backgroundColor:appearance===x?t.primary:'transparent',borderWidth:1,borderColor:appearance===x?t.primary:'#88888855'}}><Text style={{color:appearance===x?'#FFFFFF':ink}}>{['Açık','Koyu','Sistem'][i]}</Text></Pressable>)}</View>
+ </>}
  {step===4&&[5,10,15,20,30].map(x=>choice(x+' dakika',minutes===x,()=>setMinutes(x)))}
  {step===5&&<><Text style={[s.body,{color:ink}]}>{goal} · {minutes} dakika</Text><View style={[s.choice,{borderColor:t.accent}]}><Text style={{color:ink,fontSize:16}}>Günün cümlesi</Text><Text style={{color:ink,fontSize:26,fontWeight:'700',marginVertical:12}}>I can speak English.</Text><Text style={{color:ink}}>İngilizce konuşabilirim.</Text><Text style={{color:ink,marginTop:12}}>Bu cümleyi sesli söylemeyi dene.</Text></View>{choice('Tercihlerimi değiştir',false,()=>setStep(3))}</>}
  {step<5&&<Pressable accessibilityRole="button" style={[s.button,{backgroundColor:t.primary}]} onPress={()=>setStep(v=>v+1)}><Text style={{color:'white',fontWeight:'700',fontSize:17}}>{step===0?'Başlayalım':step===4?'Saylo’ya başla':'Devam et'}</Text></Pressable>}
