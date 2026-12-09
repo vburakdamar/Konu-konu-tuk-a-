@@ -2,6 +2,7 @@ import React,{useEffect,useState} from 'react';
 import {View,Text,TextInput,Pressable} from 'react-native';
 import {themes,ThemeId} from '../theme/tokens';
 import {Verb} from '../data/verbs';
+import {collocations} from '../data/collocations';
 import {loadVerbs,loadProgress,saveProgress} from '../db/database';
 export default function VerbAtlas({theme,dark}:{theme:ThemeId;dark:boolean}){
  const [items,setItems]=useState<Verb[]>([]),[query,setQuery]=useState(''),[selected,setSelected]=useState<Verb|null>(null),[stages,setStages]=useState<Record<string,number>>({}),[error,setError]=useState(''),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true);
@@ -19,7 +20,8 @@ export default function VerbAtlas({theme,dark}:{theme:ThemeId;dark:boolean}){
  <View style={card}>{text(selected.v1,34,true,accent)}{text(selected.meaning,18)}
  <View style={{flexDirection:'row',flexWrap:'wrap',gap:12}}>{[['V1',selected.v1],['V2',selected.v2],['V3',selected.v3],['V-ing',selected.ing],['V-s',selected.third]].map(([k,v])=><View key={k} style={{minWidth:'28%',gap:4}}>{text(k,12,true,accent)}{text(v,18,true)}</View>)}</View></View>
  <View style={card}>{text('Kullanım kalıbı',14,true,accent)}{text(selected.phrase,22,true)}{text(selected.phraseTr)}{text(selected.example,19,true)}{text(selected.exampleTr)}</View>
- <View style={card}>{text('Şimdi kendi cümleni kur.',20,true)}{text('Bu fiili kullanarak kendin hakkında bir cümle söyle. Hazır olduğunda gelişim seviyeni seç.')}{labels.map((x,i)=>button(x,()=>void choose(i),(stages[selected.v1]??0)===i))}</View>
+ {collocations.filter(x=>x.verb===selected.v1).map(x=><View key={x.id} style={card}>{text(x.english,21,true,accent)}{text(x.turkish)}{text(x.example,17,true)}{text(x.exampleTr,14)}</View>)}
+  <View style={card}>{text('Şimdi kendi cümleni kur.',20,true)}{text('Bu fiili kullanarak kendin hakkında bir cümle söyle. Hazır olduğunda gelişim seviyeni seç.')}{labels.map((x,i)=>button(x,()=>void choose(i),(stages[selected.v1]??0)===i))}</View>
  </>:<>
  {text(items.length+' fiil · '+items.filter(v=>(stages[v.v1]??0)>=2).length+' aktif kullanım',14)}
  <TextInput accessibilityLabel="Fiil ara" value={query} onChangeText={setQuery} placeholder="İngilizce veya Türkçe ara" placeholderTextColor={dark?'#BBBBBB':'#666666'} style={{backgroundColor:panel,color:ink,padding:14,borderRadius:14,fontSize:16}}/>
