@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {View,Text,Pressable,ScrollView,StyleSheet} from 'react-native';
 import {themes,ThemeId} from '../theme/tokens';
+import VerbAtlas from './VerbAtlas';
 type Tab='home'|'atlas'|'speak'|'journey';
 type Props={theme:ThemeId;dark:boolean;goal:string;minutes:number;onSettings:()=>void};
 export default function Home({theme,dark,goal,minutes,onSettings}:Props){
@@ -27,7 +28,7 @@ export default function Home({theme,dark,goal,minutes,onSettings}:Props){
  </>}
  {tab==='atlas'&&<>
  {txt(module??'Keşfet',30,true)}
- {module?<>{txt('Bu modülün eğitim içeriği henüz eklenmedi.',16)}{action('Tüm modüller',()=>setModule(null))}</>:<>
+ {module?<>{module==='Fiil Atlası'?<VerbAtlas theme={theme} dark={dark}/>:txt('Bu modülün eğitim içeriği henüz eklenmedi.',16)}{action('Tüm modüller',()=>setModule(null))}</>:<>
  {txt('Kelimeleri tek başına değil, cümle içinde öğren.')}
  {['Fiil Atlası','Kalıp Atlası','Kök Atlası','Bağlamda Dil Bilgisi','İletişim Kalıpları'].map((x,i)=>tile(x,['Fiil çekimleri ve kelime birliktelikleri','Günlük konuşma ifadeleri','Kelime aileleri','Cümle içinde gramer','Konuşmayı sürdürme yolları'][i],()=>setModule(x)))}
  </>}
