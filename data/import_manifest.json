@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "id": "openjam",
+      "url": "https://github.com/amirj4m/openjam",
+      "status": "hold",
+      "reason": "Verify exact dataset files, upstream provenance and license before approval"
+    },
+    {
+      "id": "freedict-en-tr",
+      "url": "https://github.com/freedict/fd-dictionaries",
+      "status": "hold",
+      "reason": "Verify availability and dictionary-specific license"
+    },
+    {
+      "id": "wordfreq",
+      "url": "https://github.com/rspeer/wordfreq",
+      "status": "hold",
+      "reason": "Verify data attribution and share-alike obligations"
+    },
+    {
+      "id": "tatoeba",
+      "url": "https://tatoeba.org/en/downloads",
+      "status": "hold",
+      "reason": "Verify per-sentence license, author and bilingual links"
+    },
+    {
+      "id": "cmudict",
+      "url": "https://github.com/cmusphinx/cmudict",
+      "status": "hold",
+      "reason": "Verify exact license and phoneme format"
+    },
+    {
+      "id": "kaikki",
+      "url": "https://kaikki.org/dictionary/",
+      "status": "hold",
+      "reason": "Verify dump version and attribution"
+    }
+  ]
+}
