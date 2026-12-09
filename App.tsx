@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import {SafeAreaView,ScrollView,View,Text,Pressable,useColorScheme,StyleSheet} from 'react-native';
 import {themes,ThemeId,Appearance} from './src/theme/tokens';
+import Home from './src/screens/Home';
 const names:Record<ThemeId,string>={calm:'Calm Growth',bright:'Bright Mind',focus:'Clear Focus',creative:'Creative Voice'};
 export default function App(){
  const [step,setStep]=useState(0);
@@ -12,6 +13,7 @@ export default function App(){
  const system=useColorScheme();
  const dark=appearance==='dark'||(appearance==='system'&&system==='dark');
  const t=themes[theme], bg=dark?t.dark:t.light, ink=dark?'#FFFFFF':t.ink;
+ if(step===5)return <SafeAreaView style={{flex:1,backgroundColor:bg}}><Home theme={theme} dark={dark} goal={goal} minutes={minutes} onSettings={()=>setStep(3)}/></SafeAreaView>;
  const choice=(label:string,selected:boolean,action:()=>void)=><Pressable key={label} accessibilityRole="button" accessibilityState={{selected}} onPress={action} style={[s.choice,{borderColor:selected?t.accent:dark?'#777777':'#AAAAAA',backgroundColor:selected?(dark?'#353535':'#FFFFFF'):'transparent'}]}><Text style={{color:ink,fontSize:16}}>{label}</Text></Pressable>;
  const heading=['Kendi sesine güven.','Seni ne durduruyor?','Nerede konuşmak istiyorsun?','Kendi rengini seç.','Her gün kendine zaman ayır.','Bugün konuşmaya başla.'][step];
  return <SafeAreaView style={{flex:1,backgroundColor:bg}}><ScrollView contentContainerStyle={s.page}>
@@ -42,7 +44,6 @@ export default function App(){
  <View style={{flexDirection:'row',gap:6}}>{(['light','dark','system'] as Appearance[]).map((x,i)=><Pressable key={x} accessibilityRole="button" accessibilityState={{selected:appearance===x}} onPress={()=>setAppearance(x)} style={{flex:1,paddingVertical:12,alignItems:'center',borderRadius:12,backgroundColor:appearance===x?t.primary:'transparent',borderWidth:1,borderColor:appearance===x?t.primary:'#88888855'}}><Text style={{color:appearance===x?'#FFFFFF':ink}}>{['Açık','Koyu','Sistem'][i]}</Text></Pressable>)}</View>
  </>}
  {step===4&&[5,10,15,20,30].map(x=>choice(x+' dakika',minutes===x,()=>setMinutes(x)))}
- {step===5&&<><Text style={[s.body,{color:ink}]}>{goal} · {minutes} dakika</Text><View style={[s.choice,{borderColor:t.accent}]}><Text style={{color:ink,fontSize:16}}>Günün cümlesi</Text><Text style={{color:ink,fontSize:26,fontWeight:'700',marginVertical:12}}>I can speak English.</Text><Text style={{color:ink}}>İngilizce konuşabilirim.</Text><Text style={{color:ink,marginTop:12}}>Bu cümleyi sesli söylemeyi dene.</Text></View>{choice('Tercihlerimi değiştir',false,()=>setStep(3))}</>}
  {step<5&&<Pressable accessibilityRole="button" style={[s.button,{backgroundColor:t.primary}]} onPress={()=>setStep(v=>v+1)}><Text style={{color:'white',fontWeight:'700',fontSize:17}}>{step===0?'Başlayalım':step===4?'Saylo’ya başla':'Devam et'}</Text></Pressable>}
  {step>0&&step<5&&<Pressable accessibilityRole="button" onPress={()=>setStep(v=>v-1)} style={{padding:16,alignItems:'center'}}><Text style={{color:ink}}>Geri</Text></Pressable>}
  </ScrollView></SafeAreaView>
